@@ -15,7 +15,7 @@ echo ""
 # =========================================================================
 echo "==> Step A: Building Rust library..."
 
-# First, run the normal build (with ggml dedup)
+# First, run the normal build
 "$PROJECT_DIR/build-rust.sh"
 
 # Now re-link ONLY the audio-input-core cdylib with the correct install name.
