@@ -1,0 +1,5 @@
+module CAudioInputCore {
+    header "../../audio-input-core/include/audio_input_core.h"
+    link "audio_input_core"
+    export *
+}

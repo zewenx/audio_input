@@ -1,0 +1,20 @@
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Rust
+target/
+audio-input-core/target/
+windows-app/target/
+
+# Build outputs
+libaudio_input_core.dylib
+dist/
+dist-windows/
+
+# macOS
+.DS_Store
+
+# Local tooling / editor state
+.omo/
+.codegraph

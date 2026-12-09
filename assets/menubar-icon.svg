@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44">
+  <title>Audio Input — macOS menu bar template glyph (22 pt @2x)</title>
+  <desc>
+    Monochrome template image: rendered to MenuBarIcon.png (44 × 44 px, drawn at
+    22 pt) by scripts/build-icons.py. macOS recolours it for light/dark menu bars.
+  </desc>
+  <g fill="#000000">
+    <rect x="4" y="16" width="4" height="12" rx="2"/>
+    <rect x="12" y="11.5" width="4" height="21" rx="2"/>
+    <rect x="20" y="7" width="4" height="30" rx="2"/>
+    <rect x="28" y="11.5" width="4" height="21" rx="2"/>
+    <rect x="36" y="16" width="4" height="12" rx="2"/>
+  </g>
+</svg>
