@@ -5,7 +5,6 @@ pub mod ffi;
 pub mod llm;
 pub mod settings;
 pub mod transcription;
-pub mod utils;
 
 use std::ffi::CString;
 use std::os::raw::c_char;
