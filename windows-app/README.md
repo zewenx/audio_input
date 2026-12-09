@@ -32,18 +32,13 @@ The `.exe` is self-contained; no separate runtime has to be installed.
 brew install rustup mingw-w64
 rustup toolchain install stable --profile minimal
 rustup target add x86_64-pc-windows-gnu
-cd windows-app
-cargo build --release --target x86_64-pc-windows-gnu
-# → target/x86_64-pc-windows-gnu/release/audio-input-windows.exe
+scripts/build-windows.sh
+# → windows-app/target/x86_64-pc-windows-gnu/release/audio-input-windows.exe
 ```
 
-`.cargo/config.toml` pins the mingw linker and a static C runtime for this target. If another Rust installation
-(e.g. Homebrew's `rust`) shadows rustup, put rustup's toolchain first on `PATH`:
-
-```bash
-PATH="$HOME/.rustup/toolchains/stable-aarch64-apple-darwin/bin:$PATH" \
-  cargo build --release --target x86_64-pc-windows-gnu
-```
+`.cargo/config.toml` pins the mingw linker and a static C runtime for this target. The script builds with rustup's toolchain, where the steps
+above install the Windows target, even if another Rust installation (e.g. Homebrew's `rust`) comes first on `PATH`. It also sets the flags
+from `scripts/rust-env.sh` that keep local paths out of the `.exe`.
 
 ## Usage
 

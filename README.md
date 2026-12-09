@@ -35,6 +35,24 @@
 - A **[LiteLLM](https://github.com/BerriAI/litellm) proxy** with a speech-to-text model. Audio Input speaks to an OpenAI-compatible `/audio/transcriptions` endpoint; LiteLLM lets you choose the backend (Whisper, faster-whisper, …).
 - To build it yourself: **Rust** (stable) and, on macOS, **Xcode**.
 
+## Download
+
+Pre-built binaries are attached to the [latest release](https://github.com/zewenx/audio_input/releases/latest):
+
+| File | For |
+| --- | --- |
+| `AudioInput.dmg` | macOS 14 or later, Apple Silicon |
+| `audio-input-windows.exe` | Windows 10/11, 64-bit — a single portable executable, no installer |
+| `SHA256SUMS` | Checksums for the files above |
+
+The macOS app is **ad-hoc signed and not notarized**, so Gatekeeper refuses the first launch. Approve it once under **System Settings → Privacy & Security** ("AudioInput was blocked … **Open Anyway**"), or drop the quarantine flag from Terminal:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/AudioInput.app
+```
+
+Because the signature is ad-hoc, macOS also re-asks for **Microphone** and **Accessibility** permission whenever you replace the app with a newer build.
+
 ## Build and run — macOS
 
 ```bash

@@ -35,3 +35,5 @@ windows = { version = "0.58", features = [
 
 [profile.release]
 opt-level = 2
+# The linker names some symbols after build paths; strip them from the .exe.
+strip = "symbols"

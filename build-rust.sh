@@ -7,7 +7,7 @@ RUST_DIR="$SCRIPT_DIR/audio-input-core"
 echo "==> Building audio-input-core Rust library..."
 
 export PATH="$HOME/.cargo/bin:$PATH"
-export CXXFLAGS="-I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1"
+source "$SCRIPT_DIR/scripts/rust-env.sh"  # RUSTFLAGS, CFLAGS, CXXFLAGS
 
 cd "$RUST_DIR"
 

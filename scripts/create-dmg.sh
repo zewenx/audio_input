@@ -15,6 +15,11 @@ echo ""
 # =========================================================================
 echo "==> Step A: Building Rust library..."
 
+# build-rust.sh is a child process, so its exports do not reach the re-link in
+# step A.1. Source the same flags here; with different ones Cargo would rebuild
+# every dependency in step A.1.
+source "$SCRIPT_DIR/rust-env.sh"
+
 # First, run the normal build
 "$PROJECT_DIR/build-rust.sh"
 
@@ -51,7 +56,15 @@ cd "$PROJECT_DIR"
 # The executable records the dylib's install name at link time. Step A.1 just
 # changed it (absolute path -> @executable_path), so force a relink — SPM's
 # cache doesn't notice install_name_tool-only changes to the dylib.
-rm -f .build/arm64-apple-macosx/release/AudioInput
+rm -f .build/release/AudioInput
+
+# SwiftUI's macros ship with Xcode, not with the Command Line Tools, so build
+# with Xcode's toolchain when it is installed. Step A is already done, so the
+# Rust build keeps the selected developer directory.
+if [ -z "${DEVELOPER_DIR:-}" ] && [ -d /Applications/Xcode.app/Contents/Developer ]; then
+    export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+fi
+
 swift build -c release
 
 echo ""
@@ -70,7 +83,7 @@ mkdir -p "$APP_DIR/Contents/Frameworks"
 mkdir -p "$APP_DIR/Contents/Resources"
 
 # Copy executable
-EXECUTABLE="$PROJECT_DIR/.build/arm64-apple-macosx/release/AudioInput"
+EXECUTABLE="$PROJECT_DIR/.build/release/AudioInput"
 if [ ! -f "$EXECUTABLE" ]; then
     echo "ERROR: Executable not found at $EXECUTABLE"
     exit 1
@@ -86,7 +99,7 @@ fi
 cp "$DYLIB" "$APP_DIR/Contents/Frameworks/libaudio_input_core.dylib"
 
 # Copy SPM resource bundle (contains all UI assets the app loads via Bundle.module)
-RESOURCE_BUNDLE="$PROJECT_DIR/.build/arm64-apple-macosx/release/AudioInput_AudioInput.bundle"
+RESOURCE_BUNDLE="$PROJECT_DIR/.build/release/AudioInput_AudioInput.bundle"
 if [ -d "$RESOURCE_BUNDLE" ]; then
     cp -R "$RESOURCE_BUNDLE" "$APP_DIR/Contents/Resources/AudioInput_AudioInput.bundle"
     echo "  Copied SPM resource bundle"
