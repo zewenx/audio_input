@@ -246,8 +246,3 @@ mod tests {
         assert_eq!(from_swift, LlmProvider::LiteLlm);
     }
 }
-
-#[cfg(test)]
-mod transcription_provider_tests {
-    use super::*;
-}

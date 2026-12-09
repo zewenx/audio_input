@@ -5,7 +5,6 @@ fn main() {
     );
 
     println!("Testing LLM model loading...");
-    println!("whisper-local feature: {}", cfg!(feature = "whisper-local"));
     println!("llm-local feature: {}", cfg!(feature = "llm-local"));
 
     #[cfg(feature = "llm-local")]

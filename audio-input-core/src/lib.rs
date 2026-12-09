@@ -22,11 +22,12 @@ static RUNTIME: OnceLock<tokio::runtime::Runtime> = OnceLock::new();
 static INIT: OnceLock<bool> = OnceLock::new();
 
 /// Set by audio_input_cancel_processing; checked between stop_and_process stages.
-/// Cannot abort an in-flight whisper pass, only skip the remaining work.
+/// Cannot abort an in-flight transcription or LLM request, only skip the
+/// remaining work.
 static PROCESSING_CANCEL: AtomicBool = AtomicBool::new(false);
 
-/// Serializes stop_and_process runs. Without this, overlapping runs each load
-/// a ~3GB whisper model and the memory spike freezes the whole machine.
+/// Serializes stop_and_process runs so that one recording's pipeline finishes
+/// before the next one starts.
 static PROCESSING_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
 fn processing_cancelled() -> bool {
@@ -232,9 +233,8 @@ pub extern "C" fn audio_input_stop_recording() -> *mut c_char {
 /// Caller must free the returned string with audio_input_free_string().
 #[no_mangle]
 pub extern "C" fn audio_input_stop_and_process() -> *mut c_char {
-    // Serialize runs: a cancelled run's in-flight whisper pass keeps its model
-    // loaded until it finishes; a new run must wait instead of loading a
-    // second (third, …) 3GB copy — that stacking froze the machine.
+    // Serialize runs: a cancelled run's in-flight work keeps the lock until it
+    // finishes, and a new run waits rather than overlapping two pipelines.
     let _guard = PROCESSING_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     match stop_and_process_inner() {
         Ok(json) => json,

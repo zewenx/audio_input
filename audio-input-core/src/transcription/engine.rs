@@ -62,7 +62,7 @@ pub async fn transcribe(
     }
 }
 
-/// Prompt bias for the Whisper decoders (local initial_prompt + remote `prompt`).
+/// Prompt bias for the Whisper decoders (sent as the remote `prompt`).
 ///
 /// Whisper's prompt shares the model's text context (~224 tokens for base,
 /// 448 for large-v3), so this keeps a conservative budget — the full list is
